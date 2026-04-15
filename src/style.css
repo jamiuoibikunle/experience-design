@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+    --font-poppins: "Poppins", sans-serif;
+
+    --color-brand-primary: #0c131d;
+    --color-brand-secondary: #a63475;
+}
+
+@layer base {
+    * {
+        @apply text-white/90;
+    }
+
+    body {
+        @apply bg-[url('/background.webp')] bg-no-repeat bg-cover h-dvh w-dvw overflow-clip flex items-center justify-center font-poppins box-border;
+    }
+
+    button {
+        @apply bg-brand-secondary px-6 py-3 rounded-full;
+    }
+
+    p {
+        @apply opacity-75;
+    }
+
+    .container {
+        @apply relative w-3/4 h-3/4 bg-brand-primary rounded-4xl flex items-stretch;
+    }
+
+    .container-main {
+        @apply flex-1 flex flex-col;
+    }
+
+    .sidebar {
+        @apply w-[5rem] flex flex-col px-6 py-9;
+    }
+
+    .sidebar ul {
+        @apply flex-1 flex items-center justify-evenly [writing-mode:vertical-rl];
+    }
+
+    .header ul {
+        @apply flex items-center justify-around p-6 font-medium;
+    }
+
+    .hero {
+        @apply flex-1 flex overflow-clip;
+    }
+
+    .hero-main {
+        @apply px-40 flex-1 flex flex-col justify-center gap-20;
+    }
+
+    .hero-main .primary span {
+        @apply block text-6xl leading-snug;
+    }
+
+    .hero-main .secondary span {
+        @apply block;
+    }
+
+    .hero-main .numbers {
+        @apply flex items-center gap-10 text-4xl;
+    }
+
+    .hero-main .numbers .divider {
+        @apply h-px w-30 bg-red-50;
+    }
+
+    .hero-secondary {
+        @apply pr-20 flex-1 flex items-end justify-end;
+    }
+
+    .hero-secondary img {
+        @apply origin-bottom-right max-h-full aspect-auto;
+    }
+
+    .circle {
+        @apply absolute left-1/2 -translate-x-1/2 bottom-10;
+    }
+
+    .circle img {
+        @apply absolute inset-0 m-auto;
+    }
+}
