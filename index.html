@@ -15,9 +15,9 @@
     </head>
     <body>
         <script type="module" src="/src/main.ts"></script>
-        <main class="container">
-            <section class="container-main">
-                <nav class="header">
+        <main class="landing-layout">
+            <section class="landing-layout__main">
+                <nav class="landing-layout__header">
                     <ul>
                         <img src="/logo.png" alt="" height="40" width="40" />
                         <li>Features</li>
@@ -28,14 +28,14 @@
                         <button>Download</button>
                     </ul>
                 </nav>
-                <div class="hero">
-                    <div class="hero-main">
-                        <h2 class="primary">
+                <div class="landing-hero">
+                    <div class="landing-hero__content">
+                        <h2 class="landing-hero__title">
                             <span> THE FUTURE OF </span>
                             <span> EXPERIENCE </span>
                             <span> DESIGN </span>
                         </h2>
-                        <p class="secondary">
+                        <p class="landing-hero__description">
                             <span
                                 >With support for voice prototyping,
                                 plugins,</span
@@ -46,18 +46,20 @@
                                 UX.</span
                             >
                         </p>
-                        <section class="numbers">
+                        <section class="landing-hero__pagination">
                             <p>01</p>
-                            <span class="divider"></span>
+                            <span
+                                class="landing-hero__pagination-divider"
+                            ></span>
                             <p>03</p>
                         </section>
                     </div>
-                    <div class="hero-secondary">
+                    <div class="landing-hero__media">
                         <img src="/hand-primary.png" />
                     </div>
                 </div>
             </section>
-            <aside class="sidebar">
+            <aside class="landing-layout__sidebar">
                 <img src="/hamburger.svg" height="30" width="30" />
                 <ul>
                     <li>Interactions</li>
@@ -66,7 +68,7 @@
                 </ul>
             </aside>
 
-            <div class="circle">
+            <div class="landing-orbit-badge">
                 <svg viewBox="0 0 300 300" class="w-72 h-72">
                     <defs>
                         <path

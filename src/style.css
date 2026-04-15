@@ -24,63 +24,65 @@
         @apply opacity-75;
     }
 
-    .container {
+    .landing-layout {
         @apply relative w-3/4 h-3/4 bg-brand-primary rounded-4xl flex items-stretch;
     }
 
-    .container-main {
+    .landing-layout__main {
         @apply flex-1 flex flex-col;
     }
 
-    .sidebar {
-        @apply w-[5rem] flex flex-col px-6 py-9;
+    .landing-layout__sidebar {
+        @apply w-20 flex flex-col px-6 py-9;
     }
 
-    .sidebar ul {
+    .landing-layout__sidebar ul {
         @apply flex-1 flex items-center justify-evenly [writing-mode:vertical-rl];
     }
 
-    .header ul {
+    .landing-layout__header ul {
         @apply flex items-center justify-around p-6 font-medium;
     }
 
-    .hero {
+    .landing-hero {
         @apply flex-1 flex overflow-clip;
     }
 
-    .hero-main {
+    .landing-hero__content {
         @apply px-40 flex-1 flex flex-col justify-center gap-20;
     }
 
-    .hero-main .primary span {
+    .landing-hero__content .landing-hero__title span {
         @apply block text-6xl leading-snug;
     }
 
-    .hero-main .secondary span {
+    .landing-hero__content .landing-hero__description span {
         @apply block;
     }
 
-    .hero-main .numbers {
+    .landing-hero__content .landing-hero__pagination {
         @apply flex items-center gap-10 text-4xl;
     }
 
-    .hero-main .numbers .divider {
+    .landing-hero__content
+        .landing-hero__pagination
+        .landing-hero__pagination-divider {
         @apply h-px w-30 bg-red-50;
     }
 
-    .hero-secondary {
+    .landing-hero__media {
         @apply pr-20 flex-1 flex items-end justify-end;
     }
 
-    .hero-secondary img {
+    .landing-hero__media img {
         @apply origin-bottom-right max-h-full aspect-auto;
     }
 
-    .circle {
+    .landing-orbit-badge {
         @apply absolute left-1/2 -translate-x-1/2 bottom-10;
     }
 
-    .circle img {
+    .landing-orbit-badge img {
         @apply absolute inset-0 m-auto;
     }
 }
