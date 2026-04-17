@@ -3,6 +3,14 @@ import { gsap } from "gsap";
 const DELAY = 0.5;
 const DURATION = 2;
 
+const handleTabIndicator = (tab: number) => {
+  const tabs = document.querySelectorAll(".tab");
+
+  tabs[tab].classList.add("active");
+
+  tabs.forEach((t, i) => i !== tab && t.classList.remove("active"));
+};
+
 const tl = gsap.timeline({ delay: DELAY });
 
 tl.to(".onboarding", {
@@ -25,19 +33,23 @@ tl.to(".experience", {
   "<1.5",
 );
 
-tl.to(".experience > h1", {
-  clipPath: "inset(0 100% 0 0)",
-  translateX: "100%",
-  duration: DURATION,
-  ease: "power3.in",
-})
+tl.to(
+  ".experience > h1",
+  {
+    clipPath: "inset(0 100% 0 0)",
+    translateX: "100%",
+    duration: DURATION,
+    ease: "power2.inOut",
+  },
+  "+=1",
+)
   .to(
     ".experience > img:nth-child(2)",
     {
       clipPath: "inset(0 100% 0 0)",
       translateX: "100%",
       duration: DURATION,
-      ease: "power3.in",
+      ease: "power2.inOut",
     },
     "<",
   )
@@ -47,7 +59,7 @@ tl.to(".experience > h1", {
       clipPath: "inset(0 0 0 0%)",
       translateX: "100%",
       duration: DURATION,
-      ease: "power3.in",
+      ease: "power2.inOut",
     },
     "<",
   )
@@ -56,7 +68,7 @@ tl.to(".experience > h1", {
     {
       translateX: "-50%",
       duration: DURATION,
-      ease: "power3.in",
+      ease: "power2.inOut",
       clipPath: "inset(0 0% 0 0)",
     },
     "<",
@@ -66,7 +78,7 @@ tl.to(".experience > h1", {
     {
       rotate: -90,
       duration: DURATION,
-      ease: "power3.in",
+      ease: "power2.inOut",
     },
     "<",
   )
@@ -75,7 +87,7 @@ tl.to(".experience > h1", {
     {
       y: 0,
       duration: DURATION,
-      ease: "power3.inOut",
+      ease: "power2.inOut",
       stagger: 0.0025,
     },
     "<",
@@ -85,7 +97,7 @@ tl.to(".experience > h1", {
     {
       x: 0,
       duration: DURATION,
-      ease: "power3.out",
+      ease: "power2.inOut",
       stagger: 1,
     },
     "<",
@@ -161,6 +173,13 @@ tl.to(".experience > h1", {
     "<",
   )
   .to(
+    ".tab",
+    {
+      onStart: () => handleTabIndicator(1),
+    },
+    "<",
+  )
+  .to(
     ".hero > p > span:nth-child(1)",
     {
       clipPath: "inset(0 0 100% 0)",
@@ -193,6 +212,13 @@ tl.to(".experience > h1", {
       duration: DURATION,
       ease: "power2.inOut",
       stagger: -0.5,
+    },
+    "<",
+  )
+  .to(
+    ".tab",
+    {
+      onStart: () => handleTabIndicator(2),
     },
     "<",
   )

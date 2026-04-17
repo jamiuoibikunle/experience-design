@@ -32,7 +32,7 @@
                     class="absolute inset-x-0 bottom-0 m-auto h-150 w-100"
                 />
                 <img
-                    src="/hand-primary.png"
+                    src="/hand-primary.webp"
                     class="absolute inset-x-0 bottom-0 m-auto h-150 w-100 [clip-path:inset(0_0_0_100%)]"
                 />
                 <div class="circlepath absolute left-1/2 bottom-5 -z-1">
@@ -162,7 +162,7 @@
                                     </p>
                                 </div>
                                 <span
-                                    class="h-px scale-x-0 opacity-0 w-30 bg-red-50"
+                                    class="h-px scale-x-0 opacity-0 w-30 bg-white/75"
                                 ></span>
                                 <p class="translate-y-10 opacity-0">03</p>
                             </section>
@@ -174,11 +174,14 @@
                 >
                     <img src="/hamburger.svg" height="30" width="30" />
                     <ul
-                        class="flex-1 flex items-center justify-evenly writing-vertical-rl"
+                        class="relative flex-1 flex items-center justify-evenly writing-vertical-rl"
                     >
-                        <li>Interactions</li>
-                        <li>Experience Design</li>
-                        <li>Prototyping</li>
+                        <li
+                            class="tab-indicator h-6 w-1 bg-white/75 rounded-full absolute -left-2"
+                        ></li>
+                        <li class="tab active">Interactions</li>
+                        <li class="tab">Experience Design</li>
+                        <li class="tab">Prototyping</li>
                     </ul>
                 </aside>
             </section>
