@@ -15,10 +15,63 @@
     </head>
     <body>
         <script type="module" src="/src/main.ts"></script>
-        <main class="landing-layout">
-            <section class="landing-layout__main">
-                <nav class="landing-layout__header">
-                    <ul>
+        <main
+            class="relative w-full h-full min-w-7xl min-h-160 max-w-360 max-h-200 bg-brand-primary rounded-4xl overflow-clip *:absolute *:inset-0 *:w-full *:h-full"
+        >
+            <section
+                class="onboarding w-full h-full flex items-center justify-center"
+            >
+                <img src="/logo.png" class="h-60 aspect-square" />
+            </section>
+            <section
+                class="experience relative w-full h-full flex items-center justify-center z-2 bg-brand-primary translate-y-200"
+            >
+                <h1 class="text-transparent text-stroke">EXPERIENCE</h1>
+                <img
+                    src="/hand-secondary.webp"
+                    class="absolute inset-x-0 bottom-0 m-auto h-150 w-100"
+                />
+                <img
+                    src="/hand-primary.png"
+                    class="absolute inset-x-0 bottom-0 m-auto h-150 w-100 [clip-path:inset(0_0_0_100%)]"
+                />
+                <div class="circlepath absolute left-1/2 bottom-5 -z-1">
+                    <svg viewBox="0 0 300 300" class="w-72 h-72">
+                        <defs>
+                            <path
+                                id="circlePath"
+                                d="M 150,150
+                     m -100,0
+                     a 100,100 0 1,1 200,0
+                     a 100,100 0 1,1 -200,0"
+                            />
+                        </defs>
+
+                        <text
+                            font-size="14"
+                            letter-spacing="2"
+                            fill="currentColor"
+                        >
+                            <textPath href="#circlePath">
+                                EXPERIENCE DESIGN • MAKE IT CREATIVE • THE
+                                FUTURE • PROTOTYPING •
+                            </textPath>
+                        </text>
+                    </svg>
+
+                    <img
+                        src="/logo.png"
+                        height="45"
+                        width="45"
+                        class="absolute inset-0 m-auto"
+                    />
+                </div>
+            </section>
+            <section class="w-full h-full flex items-stretch z-3">
+                <div class="flex-1 flex flex-col">
+                    <ul
+                        class="top-nav flex items-center justify-around p-6 font-medium *:-translate-y-24"
+                    >
                         <img src="/logo.png" alt="" height="40" width="40" />
                         <li>Features</li>
                         <li>Resources</li>
@@ -27,69 +80,108 @@
                         <li>More Products</li>
                         <button>Download</button>
                     </ul>
-                </nav>
-                <div class="landing-hero">
-                    <div class="landing-hero__content">
-                        <h2 class="landing-hero__title">
-                            <span> THE FUTURE OF </span>
-                            <span> EXPERIENCE </span>
-                            <span> DESIGN </span>
-                        </h2>
-                        <p class="landing-hero__description">
-                            <span
-                                >With support for voice prototyping,
-                                plugins,</span
+                    <div class="flex-1 flex overflow-clip">
+                        <div
+                            class="pl-40 flex-1 flex flex-col justify-center gap-20"
+                        >
+                            <h2
+                                class="hero w-full leading-snug *:grid *:**:col-start-1 *:**:row-start-1 *:[clip-path:inset(0_100%_0_0)]"
                             >
-                            <span>responsive design, and auto-animation,</span>
-                            <span
-                                >XD is ready for whatever comes next in
-                                UX.</span
+                                <p class="-translate-x-10">
+                                    <span> THE FUTURE OF </span>
+                                    <span> DESIGN ALREADY </span>
+                                    <span> DESIGN, PROTOTYPE, </span>
+                                </p>
+                                <p class="-translate-x-16">
+                                    <span> EXPERIENCE </span>
+                                    <span> AHEAD OF ITS </span>
+                                    <span> SHARE - ALL </span>
+                                </p>
+                                <p class="-translate-x-22">
+                                    <span> DESIGN </span>
+                                    <span> TIME </span>
+                                    <span> IN XD </span>
+                                </p>
+                            </h2>
+                            <div
+                                class="subhero w-full leading-loose *:grid *:**:col-start-1 *:**:row-start-1"
                             >
-                        </p>
-                        <section class="landing-hero__pagination">
-                            <p>01</p>
-                            <span
-                                class="landing-hero__pagination-divider"
-                            ></span>
-                            <p>03</p>
-                        </section>
-                    </div>
-                    <div class="landing-hero__media">
-                        <img src="/hand-primary.png" />
+                                <p>
+                                    <span
+                                        >With support for voice prototyping,
+                                        plugins,</span
+                                    >
+                                    <span
+                                        >Timesaving features like Repeat Grid to
+                                        replicate</span
+                                    >
+                                    <span
+                                        >Record experiences and preview them on
+                                        your</span
+                                    >
+                                </p>
+                                <p>
+                                    <span
+                                        >responsive a design, and
+                                        auto-animation,</span
+                                    >
+                                    <span
+                                        >elements across your artboards. Send
+                                        developers</span
+                                    >
+                                    <span
+                                        >phone or desktop and add
+                                        micro-interactions</span
+                                    >
+                                </p>
+                                <p>
+                                    <span
+                                        >XD is ready for whatever comes next in
+                                        UX.</span
+                                    >
+                                    <span
+                                        >assets they can reuse in their
+                                        code.</span
+                                    >
+                                    <span>using auto-animate.</span>
+                                </p>
+                            </div>
+                            <section
+                                class="clock flex items-center gap-10 text-4xl"
+                            >
+                                <div
+                                    class="relative inline-flex overflow-hidden h-9 translate-y-10 opacity-0"
+                                >
+                                    <p>0</p>
+                                    <p
+                                        class="grid overflow-clip *:col-start-1 *:row-start-1"
+                                    >
+                                        <span>1</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                    </p>
+                                </div>
+                                <span
+                                    class="h-px scale-x-0 opacity-0 w-30 bg-red-50"
+                                ></span>
+                                <p class="translate-y-10 opacity-0">03</p>
+                            </section>
+                        </div>
                     </div>
                 </div>
+                <aside
+                    class="side-nav *:translate-x-24 w-20 flex flex-col px-6 py-9"
+                >
+                    <img src="/hamburger.svg" height="30" width="30" />
+                    <ul
+                        class="flex-1 flex items-center justify-evenly writing-vertical-rl"
+                    >
+                        <li>Interactions</li>
+                        <li>Experience Design</li>
+                        <li>Prototyping</li>
+                    </ul>
+                </aside>
             </section>
-            <aside class="landing-layout__sidebar">
-                <img src="/hamburger.svg" height="30" width="30" />
-                <ul>
-                    <li>Interactions</li>
-                    <li>Experience Design</li>
-                    <li>Prototyping</li>
-                </ul>
-            </aside>
-
-            <div class="landing-orbit-badge">
-                <svg viewBox="0 0 300 300" class="w-72 h-72">
-                    <defs>
-                        <path
-                            id="circlePath"
-                            d="M 150,150
-                     m -100,0
-                     a 100,100 0 1,1 200,0
-                     a 100,100 0 1,1 -200,0"
-                        />
-                    </defs>
-
-                    <text font-size="14" letter-spacing="2" fill="currentColor">
-                        <textPath href="#circlePath" startOffset="0%">
-                            EXPERIENCE DESIGN • EXPERIENCE DESIGN • EXPERIENCE
-                            DESIGN • EXPERIENCE DESIGN •
-                        </textPath>
-                    </text>
-                </svg>
-
-                <img src="/logo.png" height="45" width="45" />
-            </div>
         </main>
     </body>
 </html>

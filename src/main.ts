@@ -1,60 +1,234 @@
-import './style.css'
-import typescriptLogo from './assets/typescript.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import { setupCounter } from './counter.ts'
+import { gsap } from "gsap";
 
-document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
-<section id="center">
-  <div class="hero">
-    <img src="${heroImg}" class="base" width="170" height="179">
-    <img src="${typescriptLogo}" class="framework" alt="TypeScript logo"/>
-    <img src=${viteLogo} class="vite" alt="Vite logo" />
-  </div>
-  <div>
-    <h1>Get started</h1>
-    <p>Edit <code>src/main.ts</code> and save to test <code>HMR</code></p>
-  </div>
-  <button id="counter" type="button" class="counter"></button>
-</section>
+const DELAY = 0.5;
+const DURATION = 2;
 
-<div class="ticks"></div>
+const tl = gsap.timeline({ delay: DELAY });
 
-<section id="next-steps">
-  <div id="docs">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#documentation-icon"></use></svg>
-    <h2>Documentation</h2>
-    <p>Your questions, answered</p>
-    <ul>
-      <li>
-        <a href="https://vite.dev/" target="_blank">
-          <img class="logo" src=${viteLogo} alt="" />
-          Explore Vite
-        </a>
-      </li>
-      <li>
-        <a href="https://www.typescriptlang.org" target="_blank">
-          <img class="button-icon" src="${typescriptLogo}" alt="">
-          Learn more
-        </a>
-      </li>
-    </ul>
-  </div>
-  <div id="social">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#social-icon"></use></svg>
-    <h2>Connect with us</h2>
-    <p>Join the Vite community</p>
-    <ul>
-      <li><a href="https://github.com/vitejs/vite" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#github-icon"></use></svg>GitHub</a></li>
-      <li><a href="https://chat.vite.dev/" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#discord-icon"></use></svg>Discord</a></li>
-      <li><a href="https://x.com/vite_js" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#x-icon"></use></svg>X.com</a></li>
-      <li><a href="https://bsky.app/profile/vite.dev" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#bluesky-icon"></use></svg>Bluesky</a></li>
-    </ul>
-  </div>
-</section>
+tl.to(".onboarding", {
+  clipPath: "inset(0% 0 0 0)",
+  duration: DURATION,
+  ease: "sine.out",
+});
 
-<div class="ticks"></div>
-<section id="spacer"></section>
-`
+tl.to(".experience", {
+  translateY: "0%",
+  duration: DURATION,
+  ease: "sine.out",
+}).to(
+  ".experience > h1",
+  {
+    clipPath: "inset(0 0 0% 0)",
+    translateY: "0%",
+    ease: "none",
+  },
+  "<1.5",
+);
 
-setupCounter(document.querySelector<HTMLButtonElement>('#counter')!)
+tl.to(".experience > h1", {
+  clipPath: "inset(0 100% 0 0)",
+  translateX: "100%",
+  duration: DURATION,
+  ease: "power3.in",
+})
+  .to(
+    ".experience > img:nth-child(2)",
+    {
+      clipPath: "inset(0 100% 0 0)",
+      translateX: "100%",
+      duration: DURATION,
+      ease: "power3.in",
+    },
+    "<",
+  )
+  .to(
+    ".experience > img:nth-child(3)",
+    {
+      clipPath: "inset(0 0 0 0%)",
+      translateX: "100%",
+      duration: DURATION,
+      ease: "power3.in",
+    },
+    "<",
+  )
+  .to(
+    ".circlepath",
+    {
+      translateX: "-50%",
+      duration: DURATION,
+      ease: "power3.in",
+      clipPath: "inset(0 0% 0 0)",
+    },
+    "<",
+  )
+  .to(
+    ".circlepath > svg",
+    {
+      rotate: -90,
+      duration: DURATION,
+      ease: "power3.in",
+    },
+    "<",
+  )
+  .to(
+    ".top-nav > *",
+    {
+      y: 0,
+      duration: DURATION,
+      ease: "power3.inOut",
+      stagger: 0.0025,
+    },
+    "<",
+  )
+  .to(
+    ".side-nav > *",
+    {
+      x: 0,
+      duration: DURATION,
+      ease: "power3.out",
+      stagger: 1,
+    },
+    "<",
+  )
+  .to(
+    ".hero > *",
+    {
+      x: 0,
+      clipPath: "inset(0 0% 0 0)",
+      duration: DURATION,
+      ease: "power2.inOut",
+    },
+    "<1",
+  )
+  .to(
+    ".subhero > p > span:nth-child(1)",
+    {
+      y: 0,
+      clipPath: "inset(0% 0 0 0)",
+      autoAlpha: 0.75,
+      duration: DURATION,
+      ease: "power2.inOut",
+      stagger: -0.5,
+    },
+    "<",
+  )
+  .to(
+    ".clock > *",
+    {
+      y: 0,
+      autoAlpha: 1,
+      scaleX: 1,
+      transformOrigin: "left center",
+      duration: DURATION,
+      ease: "power2.inOut",
+    },
+    "<",
+  )
+  .to(".clock > div > p > span:nth-child(1)", {
+    y: "-3rem",
+    duration: DURATION,
+    ease: "power2.inOut",
+  })
+  .to(
+    ".clock > div > p > span:nth-child(2)",
+    {
+      y: 0,
+      duration: DURATION,
+      ease: "power2.inOut",
+    },
+    "<",
+  )
+  .to(
+    ".subhero > p > span:nth-child(1)",
+    {
+      clipPath: "inset(0 0 100% 0)",
+      duration: DURATION,
+      ease: "power2.inOut",
+      stagger: -0.5,
+    },
+    "<",
+  )
+  .to(
+    ".subhero > p > span:nth-child(2)",
+    {
+      y: 0,
+      autoAlpha: 0.75,
+      clipPath: "inset(0% 0 0 0)",
+      duration: DURATION,
+      ease: "power2.inOut",
+      stagger: -0.5,
+    },
+    "<",
+  )
+  .to(
+    ".hero > p > span:nth-child(1)",
+    {
+      clipPath: "inset(0 0 100% 0)",
+      duration: DURATION,
+      ease: "power2.inOut",
+    },
+    "<",
+  )
+  .to(
+    ".hero > p > span:nth-child(2)",
+    {
+      clipPath: "inset(0% 0 0 0)",
+      duration: DURATION,
+      ease: "power2.inOut",
+    },
+    "<0.1",
+  )
+  .to(".subhero > p > span:nth-child(2)", {
+    clipPath: "inset(0 0 100% 0)",
+    duration: DURATION,
+    ease: "power2.inOut",
+    stagger: -0.5,
+  })
+  .to(
+    ".subhero > p > span:nth-child(3)",
+    {
+      y: 0,
+      autoAlpha: 0.75,
+      clipPath: "inset(0% 0 0 0)",
+      duration: DURATION,
+      ease: "power2.inOut",
+      stagger: -0.5,
+    },
+    "<",
+  )
+  .to(
+    ".hero > p > span:nth-child(2)",
+    {
+      clipPath: "inset(0 0 100% 0)",
+      duration: DURATION,
+      ease: "power2.inOut",
+    },
+    "<",
+  )
+  .to(
+    ".hero > p > span:nth-child(3)",
+    {
+      clipPath: "inset(0% 0 0 0)",
+      duration: DURATION,
+      ease: "power2.inOut",
+    },
+    "<0.1",
+  )
+  .to(
+    ".clock > div > p > span:nth-child(2)",
+    {
+      y: "-3rem",
+      duration: DURATION,
+      ease: "power2.inOut",
+    },
+    "<",
+  )
+  .to(
+    ".clock > div > p > span:nth-child(3)",
+    {
+      y: 0,
+      duration: DURATION,
+      ease: "power2.inOut",
+    },
+    "<",
+  );
