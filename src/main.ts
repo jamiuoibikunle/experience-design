@@ -151,6 +151,15 @@ tl.to(
     "<",
   )
   .to(
+    ".circlepath > svg",
+    {
+      rotate: -180,
+      duration: DURATION,
+      ease: "power2.inOut",
+    },
+    "<",
+  )
+  .to(
     ".subhero > p > span:nth-child(1)",
     {
       clipPath: "inset(0 0 100% 0)",
@@ -197,12 +206,21 @@ tl.to(
     },
     "<0.1",
   )
-  .to(".subhero > p > span:nth-child(2)", {
-    clipPath: "inset(0 0 100% 0)",
+  .to(".circlepath > svg", {
+    rotate: -270,
     duration: DURATION,
     ease: "power2.inOut",
-    stagger: -0.5,
   })
+  .to(
+    ".subhero > p > span:nth-child(2)",
+    {
+      clipPath: "inset(0 0 100% 0)",
+      duration: DURATION,
+      ease: "power2.inOut",
+      stagger: -0.5,
+    },
+    "<",
+  )
   .to(
     ".subhero > p > span:nth-child(3)",
     {
